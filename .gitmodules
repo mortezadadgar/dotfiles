@@ -10,3 +10,9 @@
 [submodule "tmux/.config/tmux/plugins/rose-pine"]
 	path = tmux/.config/tmux/plugins/rose-pine
 	url = https://github.com/rose-pine/tmux
+[submodule "tmux/.config/tmux/plugins/tmux-fingers"]
+	path = tmux/.config/tmux/plugins/tmux-fingers
+	url = https://github.com/Morantron/tmux-fingers
+[submodule "zsh/.config/zsh/plugins/zsh-z"]
+	path = zsh/.config/zsh/plugins/zsh-z
+	url = https://github.com/agkozak/zsh-z

@@ -1,0 +1,29 @@
+# -*- conf -*-
+# Rosé Pine Dawn
+
+[colors-light]
+# cursor=faf4ed 575279
+background=faf4ed
+foreground=575279
+
+regular0=f2e9e1     # black (Overlay)
+regular1=b4637a     # red (Love)
+regular2=56949f     # green (Foam)
+regular3=ea9d34     # yellow (Gold)
+regular4=286983     # blue (Pine)
+regular5=907aa9     # magenta (Iris)
+regular6=d7827e     # cyan (Rose)
+regular7=575279     # white (Text)
+
+# https://github.com/rose-pine/foot/issues/16#issuecomment-4017313602
+bright0=bfb6ae      # bright black (lighter Overlay)
+bright1=813047      # bright red (lighter Love)
+bright2=23616c      # bright green (lighter Foam)
+bright3=b76a01      # bright yellow (lighter Gold)
+bright4=003650      # bright blue (lighter Pine)
+bright5=5d4776      # bright magenta (lighter Iris)
+bright6=a44f4b      # bright cyan (lighter Rose)
+bright7=241f46      # bright white (lighter Text)
+
+flash=ea9d34        # yellow (Gold)
+

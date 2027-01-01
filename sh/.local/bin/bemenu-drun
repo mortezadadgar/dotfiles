@@ -1,0 +1,13 @@
+#!/bin/bash
+set -eu -o pipefail
+
+bemenu="bemenu \
+	--center \
+	--width-factor 0.2 \
+	--list 15 \
+	--prompt ''\
+	--border 1 \
+	--border-radius 5 \
+	--fixed-height"
+
+j4-dmenu-desktop --dmenu "$bemenu" --term=foot

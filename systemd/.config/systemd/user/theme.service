@@ -1,0 +1,6 @@
+[Unit]
+Description=Update theme based on daylight
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/update-theme

@@ -1,10 +1,9 @@
 #!/bin/bash
 # Description: A simple powermenu with dmenu
-# Dependencies: dmenu, slock, elogind
 # Shell: Bash
 set -eu -o pipefail
 
-select=$(printf " Poweroff\n Restart\n󰍃 Logoff\n Lockscreen\n󰤄 Sleep\nHibernate"| dmenu -i)
+select=$(printf " Poweroff\n Restart\n󰍃 Logoff\n Lockscreen\n󰤄 Sleep\n󰒲 Hibernate" | dmenu -i)
 
 case $select in
 	" Poweroff")
@@ -17,12 +16,12 @@ case $select in
 		uwsm stop
 		;;
 	" Lockscreen")
-		loginctl lock-session
+		gtklock
 		;;
 	"󰤄 Sleep")
 		systemctl suspend
 		;;
-	"Hibernate")
+	"󰒲 Hibernate")
 		systemctl hibernate
 		;;
 esac

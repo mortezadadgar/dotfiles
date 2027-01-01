@@ -20,8 +20,7 @@ case $select in
 		wl-screenrec --filename "$FILE" &
 		;;
 	"selected window")
-		regions=$(hyprwindow)
-		wl-screenrec --geometry "$regions" --filename "$FILE" &
+		wl-screenrec --geometry "$(mmwindow)" --filename "$FILE" &
 		;;
 esac
 

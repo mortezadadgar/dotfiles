@@ -1,0 +1,8 @@
+#!/usr/bin/bash
+set -euo pipefail
+
+if gammastep -l "$LAT":"$LON" -p 2>&1 | grep --quiet Day; then
+    change-theme -t light
+else
+    change-theme -t dark
+fi

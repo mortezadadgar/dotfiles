@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch Waybar config file for changes
+
+[Path]
+PathModified=%h/.config/waybar/
+
+[Install]
+WantedBy=default.target

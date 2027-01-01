@@ -7,7 +7,7 @@ if pidof ncmpc 2>/dev/null; then
 	exit 1
 fi
 
-foot \
+footclient \
 	-T ncmpcpp \
 	-w 750x400 \
 	-e ncmpcpp -q

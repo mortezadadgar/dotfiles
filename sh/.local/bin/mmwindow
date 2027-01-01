@@ -1,0 +1,11 @@
+#!/bin/sh
+
+ACTIVE="$(mmsg get all-tags | jq '.[][]["tags"][] | select(.is_active==true) | .index')"
+
+JQ_FILTER='
+.[][]
+| select(.tags | contains([$active]))
+| "\(.x),\(.y) \(.width)x\(.height)"
+'
+
+mmsg get all-clients | jq --argjson active "$ACTIVE" --raw-output "$JQ_FILTER" | slurp

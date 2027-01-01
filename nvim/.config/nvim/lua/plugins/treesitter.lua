@@ -4,8 +4,8 @@ vim.pack.add {
 }
 
 vim.api.nvim_create_autocmd("PackChanged", {
-	desc = "vim.pack hook",
-	group = vim.api.nvim_create_augroup("VimPackHook", {}),
+	desc = "vim.pack ts hook",
+	group = vim.api.nvim_create_augroup("TSPackHook", {}),
 	callback = function(ev)
 		local name, kind = ev.data.spec.name, ev.data.kind
 		if name == "nvim-treesitter" and (kind == "install" or kind == "update") then

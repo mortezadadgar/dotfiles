@@ -12,7 +12,7 @@ setopt auto_pushd pushd_ignore_dups cd_silent
 setopt noflowcontrol
 
 # History
-HISTFILE="$HOME/.zhistory"
+HISTFILE="$XDG_DATA_HOME/zsh/.history"
 HISTSIZE=100000
 SAVEHIST=100000
 
@@ -55,12 +55,6 @@ function zle-keymap-select() {
 }
 zle -N zle-keymap-select
 
-# Default cursor shape
-function zle-line-init() {
-    print -n "\e[6 q" # beam
-}
-zle -N zle-line-init
-
 # Use system clipboard
 function vi-clip {
     case $KEYS in
@@ -83,11 +77,12 @@ if (( $+commands[fzf] )); then
     . /usr/share/fzf/completion.zsh
 fi
 
-# aliases
+# Aliases
 . $ZDOTDIR/aliasrc
 
 # Plugins
 . $ZDOTDIR/plugins/zsh-syntax-highlighting/*.plugin.zsh
 . $ZDOTDIR/plugins/zsh-autosuggestions/*.plugin.zsh
+. $ZDOTDIR/plugins/zsh-z/*.plugin.zsh
 . $ZDOTDIR/plugins/powerlevel10k/powerlevel10k.zsh-theme
 . $ZDOTDIR/.p10k.zsh

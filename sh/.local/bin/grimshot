@@ -9,9 +9,11 @@ FILE="$DIR/$(date '+%y%m%d-%H%M-%S').png"
 
 select=$(printf "󰩬 selected area (copy)\n󰒆 full screen (copy)\n󰩬 selected area\n󰒆 full screen" | dmenu -l 10 -p "Screenshot which area?")
 
+makoctl dismiss --all
+
 case $select in
 	"󰩬 selected area")
-		grim -g "$(hyprwindow)" "$FILE"
+		grim -g "$(mmwindow)" "$FILE"
 		notify-send "grimshot" "Screenshot taken"
 		;;
 	"󰒆 full screen")
@@ -19,7 +21,7 @@ case $select in
 		notify-send "grimshot" "Screenshot taken"
 		;;
 	"󰩬 selected area (copy)")
-		grim -g "$(hyprwindow)" - | wl-copy -t image/png
+		grim -g "$(mmwindow)" - | wl-copy -t image/png
 		notify-send "grimshot" "Screenshot copied to clipboard"
 		;;
 	"󰒆 full screen (copy)")

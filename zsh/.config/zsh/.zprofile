@@ -1,3 +1,3 @@
 if uwsm check may-start; then
-    exec uwsm start mango
+    exec systemd-cat -t uwsm_start uwsm start mango
 fi

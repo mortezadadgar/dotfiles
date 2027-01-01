@@ -4,6 +4,7 @@ vim.loader.enable()
 require "options"
 require "keymaps"
 require "autocmd"
+-- require "ui2"
 
 local plugins = {
 	"blink",
@@ -16,9 +17,14 @@ local plugins = {
 	"lsp",
 	"neoscroll",
 	"treesitter",
-	"sleuth",
-	-- "surround",
+	"nvim-surround",
 	"gx-extended",
+	"nvim-fundo",
+	"grug-far",
+	"quicker",
+	-- "copilot",
+	-- "sleuth",
+	-- "vim-fugitive",
 }
 
 for _, plugin in ipairs(plugins) do

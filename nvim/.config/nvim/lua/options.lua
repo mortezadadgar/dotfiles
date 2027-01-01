@@ -2,7 +2,7 @@ vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.cursorline = true
 vim.opt.signcolumn = "number"
-vim.opt.winborder = "single"
+vim.opt.winborder = "rounded"
 vim.opt.clipboard = "unnamedplus"
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
@@ -23,8 +23,11 @@ vim.opt.splitbelow = true
 vim.opt.confirm = true
 vim.opt.jumpoptions:append { "view" }
 vim.opt.scrolloff = 4
-vim.opt.title = true
 vim.opt.swapfile = false
-vim.opt.guicursor = "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,t:ver25" -- disable cursor blinking and vertical line shape for fzf
+vim.opt.showmode = false
+vim.opt.laststatus = 3
+vim.opt.shortmess:append "c"
+vim.opt.title = true
+-- vim.opt.cmdheight = 0
 -- vim.opt.completeopt = { "noselect", "menuone", "fuzzy", "popup" }
 -- vim.opt.autocomplete = true

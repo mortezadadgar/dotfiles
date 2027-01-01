@@ -1,10 +1,8 @@
 {
 	"position": "top",
 	"margin": "10 10 0 10",
-	"reload_style_on_change": true,
 	"modules-left": [
-		"ext/workspaces",
-		"dwl/window"
+		"ext/workspaces"
 	],
 	"modules-right": [
 		"mpris",
@@ -52,7 +50,7 @@
 	"custom/vpn": {
 		"format": " VPN",
 		"exec": "echo '{\"class\": \"connected\"}'",
-		"exec-if": "test -d /proc/sys/net/ipv4/conf/tun0",
+		"exec-if": "test -d /proc/sys/net/ipv4/conf/tun0 || test -d /proc/sys/net/ipv4/conf/wg-*",
 		"return-type": "json",
 		"interval": 5
 	},
@@ -86,7 +84,10 @@
 	},
 	"tray": {
 		"icon-size": 16,
-		"spacing": 5
+		"spacing": 5,
+		"icons": {
+			"steam": "/usr/share/icons/Papirus/16x16/apps/steam.svg"
+		}
 	},
 	"clock#date": {
 		"interval": 600,
@@ -110,7 +111,13 @@
 	"wireplumber": {
 		"format": "{icon} {volume}%",
 		"format-muted": "",
-		"on-click": "foot -T floating pulsemixer",
+		"on-click": "footclient -T floating pulsemixer",
+		"menu": "on-click-right",
+		"menu-file": "~/.config/waybar/menu/audio-sink.xml",
+		"menu-actions": {
+			"headphones": "$XDG_CONFIG_HOME/waybar/scripts/toggle-audio-port.sh headphones",
+			"lineout": "$XDG_CONFIG_HOME/waybar/scripts/toggle-audio-port.sh lineout"
+		},
 		"format-icons": {
 			"default": [
 				"",

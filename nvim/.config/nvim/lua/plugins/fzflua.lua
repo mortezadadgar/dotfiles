@@ -7,6 +7,7 @@ require("fzf-lua").setup {
 		["--layout"] = "default",
 		["--history"] = vim.fn.stdpath "data" .. "/fzf-lua-history",
 	},
+	---@diagnostic disable-next-line: missing-fields
 	previewers = {
 		builtin = {
 			extensions = {
@@ -16,14 +17,13 @@ require("fzf-lua").setup {
 				["webp"] = { "chafa" },
 				["svg"] = { "chafa" },
 			},
-			ueberzug_scaler = "cover",
 		},
 	},
 	oldfiles = {
 		cwd_only = true,
 		winopts = {
-			width = 90,
-			height = 20,
+			width = 0.5,
+			height = 0.5,
 			row = 0.5,
 			col = 0.5,
 			preview = {
@@ -34,8 +34,8 @@ require("fzf-lua").setup {
 	buffers = {
 		ignore_current_buffer = true,
 		winopts = {
-			width = 90,
-			height = 20,
+			width = 0.5,
+			height = 0.5,
 			row = 0.5,
 			col = 0.5,
 			preview = {
@@ -97,4 +97,21 @@ vim.keymap.set("n", "<space>b", "<cmd>FzfLua buffers<cr>", { desc = "FZF: Buffer
 vim.keymap.set("n", "<leader><leader>", "<cmd>FzfLua resume<cr>", { desc = "FZF: Resume" })
 vim.keymap.set("n", "z=", "<cmd>FzfLua spell_suggest<cr>", { desc = "FZF: Spell Suggest" })
 
-require("fzf-lua").register_ui_select()
+require("fzf-lua").register_ui_select(function()
+	return {
+		prompt = "> ",
+		winopts = {
+			width = 0.5,
+			height = 0.5,
+			row = 0.5,
+			col = 0.5,
+			relative = "editor",
+			preview = {
+				hidden = true,
+			},
+		},
+	}
+end)
+
+-- disable cursor blinking and vertical line shape
+vim.opt.guicursor = "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,t:ver25"

@@ -3,6 +3,7 @@ vim.filetype.add {
 		[".env"] = "config",
 		[".env.*"] = "config",
 		["config"] = "config",
+		["*.network"] = "conf",
 		["fstab.*"] = "fstab",
 		["*.tmpl"] = "html",
 		["*.gohtml"] = "html",

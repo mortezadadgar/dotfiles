@@ -1,0 +1,5 @@
+background-color=#FAF4ED
+text-color=#575279
+border-color=#9893A5
+format=<b><span foreground='#907AA9'>%s</span></b>\n%b
+icon-path=/usr/share/icons/Papirus-Light

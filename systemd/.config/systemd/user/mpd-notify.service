@@ -1,7 +1,8 @@
 [Unit]
-Description=Display notificatinos on mpd events
-Wants=mpd.service
+Description=Display notifications on mpd events
+Requires=mpd.service
 After=mpd.service
+PartOf=mpd.service
 
 [Service]
 ExecCondition=/bin/sh -c "command -v notify-send > /dev/null"

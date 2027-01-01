@@ -1,0 +1,8 @@
+[Unit]
+Description=Reload Waybar
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=oneshot
+ExecCondition=systemctl --user is-active --quiet waybar.service
+ExecStart=kill -SIGUSR2 waybar

@@ -3,24 +3,28 @@
 	font-weight: 700;
 	font-size: 13px;
 	border-radius: 5px;
-	/* min-height: 18px; */
+	/* min-height: 25px; */
 }
 
-@define-color white rgb(224, 222, 244);
-@define-color magenta rgb(196, 167, 231);
-@define-color black rgb(25, 23, 36);
-@define-color red rgb(235, 111, 146);
-@define-color yellow rgb(246, 193, 119);
+/* Rosé Pine Main */
+@define-color black #191724;
+@define-color red #eb6f92;
+@define-color green #31748f;
+@define-color yellow #f6c177;
+@define-color blue #9ccfd8;
+@define-color magenta #c4a7e7;
+@define-color cyan #ebbcba;
+@define-color white #e0def4;
+@define-color gray rgba(224, 222, 244, 0.3);
 
-.modules-left {
+window#waybar {
+	background: transparent;
+	color: @white;
+}
+
+window#waybar>box {
 	background-color: @black;
 	padding: 5px;
-}
-
-.modules-right {
-	background-color: @black;
-	border-color: @magenta;
-	padding-right: 5px;
 }
 
 #workspaces button,
@@ -32,7 +36,6 @@
 #workspaces button:hover {
 	box-shadow: none;
 	background: none;
-	transition: none;
 	border: none;
 	text-shadow: none;
 	transition: none;
@@ -50,20 +53,13 @@
 }
 
 #workspaces button.urgent {
-	background-color: @white;
+	background-color: @red;
 	color: @black;
-}
-
-window#waybar {
-	/* workaround https://github.com/Alexays/Waybar/issues/3882 */
-	background: rgba(25, 23, 36, 0.99);
-	color: @white;
 }
 
 #window {
 	color: @white;
-	background-color: @black;
-	padding: 0px 10px;
+	margin-left: 10px;
 }
 
 #custom-recorder {
@@ -71,15 +67,22 @@ window#waybar {
 	color: @red;
 }
 
-#network,
-#backlight,
-#clock,
-#temperature,
-#privacy,
-#mpd,
-#tray,
-#wireplumber,
-#custom-vpn,
-#battery {
-	padding-left: 10px;
+.modules-right>widget>* {
+	margin-left: 10px;
+}
+
+menu {
+	background-color: @black;
+	color: @white;
+	border: 1px solid @gray;
+	padding: 0;
+}
+
+menuitem {
+	border-radius: 5px;
+}
+
+menuitem:hover {
+	background-color: @magenta;
+	color: @black;
 }

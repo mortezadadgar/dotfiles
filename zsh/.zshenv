@@ -11,6 +11,7 @@ export PATH="$PATH:$XDG_DATA_HOME/go/bin"
 export PATH="$PATH:$XDG_DATA_HOME/cargo/bin"
 export PATH="$PATH:$XDG_DATA_HOME/nvim/mason/bin/"
 export PATH="$PATH:$XDG_DATA_HOME/npm/bin/"
+export PATH="$PATH:$XDG_DATA_HOME/pnpm/bin/"
 export PATH="$PATH:/usr/share/git/git-jump"
 
 # Default programs
@@ -41,10 +42,13 @@ export PASSWORD_STORE_GENERATED_LENGTH="16"
 # nnn
 export NNN_FIFO="/tmp/nnn.fifo"
 export NNN_PLUG="p:preview-tui;d:dragdrop;f:fzcd"
-export NNN_PREVIEWIMGPROG="ueberzug"
+export NNN_PREVIEWIMGPROG="chafa --format kitty"
+export NNN_ICONLOOKUP="1"
 export NNN_OPENER="open"
-export NNN_OPTS="e"
-export NNN_FCOLORS="0303040207050508010603"
+export NNN_OPTS="Cez"
+
+# bemenu
+export BEMENU_OPTS="--fn JetBrainsMono Nerd Font 11px --tb #EBBCBA --tf #191724 --fb #191724 --ff #9CCFD8 --nb #191724 --nf #E0DEF4 --hb #EBBCBA --hf #191724 --ab #191724 --af #E0DEF4 --bdr #EBBCBA --hp 10px --cw 1px --ignorecase"
 
 # Less options
 export LESS="-x4Rg"
@@ -55,6 +59,7 @@ export FZF_DEFAULT_OPTS="--layout=reverse --height=10% --no-separator --color=hl
 
 # GUI theming
 export QT_QPA_PLATFORMTHEME="gtk3"
+export ADW_DISABLE_PORTAL=1
 
 # Use neovim for man pages
 export MANPAGER='nvim +Man!'
@@ -62,5 +67,5 @@ export MANPAGER='nvim +Man!'
 # ssh agent
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 
-# LS_COLORS
-(( $+commands[dircolors] )) && eval `dircolors`
+# privaite variables
+[[ -f "$HOME/.zshenv_priv" ]] && source "$HOME/.zshenv_priv"

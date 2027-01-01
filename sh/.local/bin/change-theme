@@ -1,18 +1,11 @@
 #!/bin/bash
 set -eu -o pipefail
 
-DARK_THEME="rose-pine-main"
-LIGHT_THEME="rose-pine-dawn"
-XRDB_PATH="$XDG_CONFIG_HOME/x11/Xresources"
-DUNST_PATH="$XDG_CONFIG_HOME/dunst"
+CURRENT_THEME='/tmp/current-theme'
 
 usage() {
 	printf "Usage: %s: [-t value]\n" "$(basename "$0")"
 	exit 2
-}
-
-apply_patch() {
-	patch -strip=1 --reject-file=- --ignore-whitespace --force --silent "$1" --input "$2"
 }
 
 theme=
@@ -33,46 +26,72 @@ do
 	esac
 done
 
+if [[ -f $CURRENT_THEME ]]; then
+	if [[ $(<$CURRENT_THEME) == 'light' && "$theme" == 'light' ]]; then
+		exit 0
+	elif [[ $(<$CURRENT_THEME) == 'dark' && "$theme" == 'dark' ]]; then
+		exit 0
+	fi
+fi
+
+echo "$theme" > $CURRENT_THEME
+
 {
 	if [[ "$theme" == "light" ]]; then
-		sed "/include/ s/$DARK_THEME/$LIGHT_THEME/" -i "$XRDB_PATH"
+		sed -i "/@rose_pine_variant/ s/main/dawn/" "$XDG_CONFIG_HOME"/tmux/tmux.conf
 	else
-		sed "/include/ s/$LIGHT_THEME/$DARK_THEME/" -i "$XRDB_PATH"
+		sed -i "/@rose_pine_variant/ s/dawn/main/" "$XDG_CONFIG_HOME"/tmux/tmux.conf
+	fi
+	tmux source-file "$XDG_CONFIG_HOME"/tmux/tmux.conf 
+} &
+
+{
+	pushd "$XDG_CONFIG_HOME"/fuzzel > /dev/null
+
+	if [[ "$theme" == "light" ]]; then
+		ln -f themes/rose-pine-dawn themes/current
+	else
+		ln -f themes/rose-pine themes/current
 	fi
 
-	# reload Xresources
-	xrdb -merge "$XRDB_PATH"
-}
+	popd > /dev/null
+} &
+
 
 {
-	# send signal to st
-	pidof st | xargs kill -s USR1
-}
+	pushd "$XDG_CONFIG_HOME"/mako > /dev/null
+
+	if [[ "$theme" == "light" ]]; then
+		ln -f themes/rose-pine-dawn themes/current
+	else
+		ln -f themes/rose-pine themes/current
+	fi
+
+	popd > /dev/null
+	makoctl reload
+} &
 
 {
-	# send signal to dwm
-	xdotool key super+F5
-}
+	if [[ "$theme" == "light" ]]; then
+		pkill -SIGUSR2 foot$
+	else
+		pkill -SIGUSR1 foot$ 
+	fi
+} &
 
-# {
-# 	if [[ "$theme" == "light" ]]; then
-# 		apply_patch "$DUNST_PATH"/dunstrc "$DUNST_PATH"/themes/$LIGHT_THEME
-# 	else
-# 		apply_patch "$DUNST_PATH"/dunstrc "$DUNST_PATH"/themes/$DARK_THEME
-# 	fi
-#
-# 	dunstctl reload
-# }
+
+{
+	pushd "$XDG_CONFIG_HOME"/bat > /dev/null
+
+	if [[ "$theme" == "light" ]]; then
+		sed -i 's/rose-pine/rose-pine-dawn/' config 
+	else
+		sed -i 's/rose-pine-dawn/rose-pine/' config
+	fi
+
+	popd > /dev/null
+} &
 
 {
 	gsettings set org.gnome.desktop.interface color-scheme "prefer-$theme"
-}
-
-{
-	if [[ "$theme" == "light" ]]; then
-		tmux set -g @rose_pine_variant 'dawn'
-	else
-		tmux set -g @rose_pine_variant 'main'
-	fi
-	tmux source-file $HOME/.config/tmux/tmux.conf 
-}
+} &

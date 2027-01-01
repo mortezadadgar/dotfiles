@@ -8,6 +8,7 @@ require("conform").setup {
 		javascript = { "prettierd" },
 		svelte = { "prettierd" },
 		typescript = { "prettierd" },
+		xml = { "xmlstarlet" },
 		yaml = { "prettierd" },
 		html = { "prettierd" },
 		css = { "prettierd" },

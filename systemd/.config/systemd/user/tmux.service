@@ -1,11 +1,11 @@
 [Unit]
 Description=tmux session
-Wants=graphical-session.target
+Documentation=man:tmux(1)
 After=graphical-session.target
 
 [Service]
 Type=forking
-ExecStart=/usr/bin/zsh -l -c "/usr/bin/tmux new-session -d"
+ExecStart=/usr/bin/tmux new-session -d
 ExecStop=/usr/bin/tmux kill-session
 Restart=on-failure
 

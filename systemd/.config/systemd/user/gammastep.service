@@ -1,0 +1,14 @@
+[Unit]
+Description=Set color temperature of display according to time of day
+Documentation=man:gammastep(1)
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+ExecStart=/usr/bin/gammastep -O 5000
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

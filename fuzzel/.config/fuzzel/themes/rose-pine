@@ -1,0 +1,11 @@
+[colors]
+background=191724ff
+text=E0DEF4ff
+prompt=E0DEF4ff
+placeholder=595959ff
+input=E0DEF4ff
+match=595959ff
+selection=9CCFD8ff
+selection-text=191724ff
+selection-match=31748Fff
+border=9CCFD8ff

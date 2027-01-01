@@ -1,9 +1,9 @@
-timeout 290 'dim'
+timeout 30 'pgrep waylock && wlr-dpms off' resume 'pgrep waylock && wlr-dpms on'
 
-timeout 300 'waylock'
+timeout 300 'dim && waylock'
 
 timeout 310 'wlr-dpms off' resume 'wlr-dpms on'
 
-timeout 900 'systemctl suspend'
+# timeout 1200 'systemctl suspend' resume 'wlr-dpms on'
 
-before-sleep 'waylock'
+before-sleep 'waylock -fork-on-lock'

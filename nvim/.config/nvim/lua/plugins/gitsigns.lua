@@ -3,7 +3,8 @@ vim.pack.add {
 }
 
 require("gitsigns").setup {
-	signcolumn = true,
+	signcolumn = false,
+	numhl = true,
 	signs = {
 		add = { text = "+" },
 		change = { text = "~" },
@@ -48,7 +49,11 @@ require("gitsigns").setup {
 		end, "reset hunk")
 
 		-- View
-		map("n", "ghd", gitsigns.diffthis, "diff this")
+		map("n", "ghd", function()
+			gitsigns.toggle_deleted()
+			gitsigns.toggle_linehl()
+			gitsigns.toggle_word_diff()
+		end, "diff this")
 		map("n", "ghb", gitsigns.blame, "blame")
 		map("n", "ghp", gitsigns.preview_hunk, "preview hunk")
 
